@@ -1,0 +1,6 @@
+project: savantenvs/beacon-fuzz
+target: fuzz_milagro_serde_g1
+cmds:
+  - cmd: /mayhem/fuzz_milagro_serde_g1
+    libfuzzer: true
+    timeout: 5

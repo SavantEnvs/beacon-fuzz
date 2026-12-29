@@ -1,0 +1,6 @@
+project: savantenvs/beacon-fuzz
+target: fuzz_differential_mul_g2
+cmds:
+  - cmd: /mayhem/fuzz_differential_mul_g2
+    libfuzzer: true
+    timeout: 5

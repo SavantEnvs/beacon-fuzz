@@ -1,0 +1,22 @@
+[package]
+name = "bls-fuzz"
+version = "0.1.0"
+authors = ["Kirk Baird <baird.k@outlook.com>"]
+publish = false
+edition = "2018"
+rust-version = "1.78"
+
+# Additive copy of upstream's bls-fuzz helper lib (bls-fuzz/src/lib.rs) plus known-answer tests. Upstream's
+# crate path-depends on the empty git submodule bls-fuzz/impls/blst, so blst comes from the image's
+# dependency cache instead (mayhem/Dockerfile). A non-fuzz package is also what `cargo fuzz` needs as
+# its project root (build.sh runs it from here with --fuzz-dir ../fuzz).
+[dependencies]
+blst = { path = "/opt/toolchains/deps/blst-4f68409/src/bindings/rust" }
+bls12_381 = "0.1.1"
+
+[dependencies.amcl]
+git = "https://github.com/apache/incubator-milagro-crypto-rust"
+rev = "8b9913799bb2a9568515d118970ec0f09910492b"
+features = ["bls381"]
+
+[workspace]
